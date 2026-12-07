@@ -1,6 +1,6 @@
 # AAST IEP Smart School — demo
 
-Live at https://aast.smarvexai.com · Built by SmarvexAI.
+Live at https://demo.smarvexai.com · Built by SmarvexAI.
 
 A self-contained demo of the full platform: the school website, four login panels
 (student, parent, staff, applicant) and every portal, with sample data.
