@@ -226,3 +226,24 @@ td .seg{flex-wrap:nowrap}
 .login .art svg.sky{display:none}.login .art{min-height:0}.login .art h1{margin-top:20px!important;font-size:30px}
 .demo-fab{padding:12px;bottom:12px;right:12px}.demo-fab span{display:none}.top .ttl{font-size:15px}.ib{width:36px;height:36px}}
 @media(max-width:600px){.t.att thead{display:none}.t.att tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px;border-bottom:1px solid var(--line)}.t.att td{border:0;padding:0}.t.att td:first-child{width:100%}}
+/* responsive layer */
+.split{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+.hbars .hb.wide{grid-template-columns:220px minmax(0,1fr) 50px}
+.ttw{overflow-x:auto;margin:0 -4px;padding:0 4px}.ttw .tt{min-width:640px}
+.tw table.t{min-width:520px}.tw table.t.att{min-width:0}
+.ph .row{flex-wrap:wrap}.ph .row select.inp{max-width:100%}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}.split .chat{height:min(520px,75vh)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.grid.g2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){h2{font-size:24px}.content{padding:12px}.card{padding:14px;border-radius:12px}.kpi{padding:12px}.kpi .v{font-size:22px}
+.ph{margin-bottom:12px}.ph>.row,.ph .row>.seg{width:100%}.seg{overflow-x:auto;flex-wrap:nowrap;max-width:100%}.seg button{flex:none}
+.hbars .hb,.hbars .hb.wide{grid-template-columns:90px minmax(0,1fr) 40px;font-size:12px}
+.mdl .mb{padding:14px}.mdl .mf .btn{flex:1}.drw{width:100%}.bub{max-width:92%}.chat form .inp{min-width:0}
+.steps .st{min-width:74px;font-size:11px}.ltabs a{font-size:12px;padding:8px 2px}.otp input{width:40px;height:48px}
+.li{flex-wrap:wrap}.li .grow{min-width:60%}.doc{flex-wrap:wrap}.idcard .bd{flex-wrap:wrap}
+.cert{padding:18px}.cert .stamp{width:80px;height:80px;right:16px;bottom:16px;font-size:9px}.cert .hd{flex-wrap:wrap;gap:8px}
+.viewer{padding:16px}.cal{gap:2px}.cal .d{padding:3px;font-size:11px}.hero .stats div{padding:14px 10px}
+.band{padding:36px 16px}.lead{font-size:16px}.ev .row .btn{flex:1}.top .ttl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpis{gap:8px}.house div[style]{font-size:26px!important}.tour .pan svg{height:260px}}
+@media(max-width:380px){.kpis{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.sh .logo b{font-size:13px;max-width:130px}.sh .btn.sm{padding:5px 8px}.sh .signin .btn .i.sm{display:none}}
+@media(max-width:600px){.tw td,.tw th{white-space:nowrap}.tw td .xs,.tw td.sm{white-space:normal;min-width:180px}.tw{-webkit-overflow-scrolling:touch}}
