@@ -70,7 +70,7 @@ const AR={'Home':'الرئيسية','Grades':'الدرجات','Attendance':'ال
 const t=s=>st&&st.lang==='ar'&&AR[s]?AR[s]:s;
 
 /* ===== notifications & automation ===== */
-function push(uk,title,body='',icn='bell'){(st.ntf[uk]=st.ntf[uk]||[]).unshift({title,body,icn,time:nowT(),read:false})}
+function push(uk,title,body='',icn='bell'){if(uk==='admissions'||uk==='affairs')uk='gehan';if(uk==='head'&&/grade|absence|lesson plan|observation|report/i.test(title))(st.ntf.british=st.ntf.british||[]).unshift({title,body,icn,time:nowT(),read:false});(st.ntf[uk]=st.ntf[uk]||[]).unshift({title,body,icn,time:nowT(),read:false})}
 function wa(to,name,text,uk){st.wa.unshift({to,name,text,time:nowT()});if(uk)push(uk,'WhatsApp from AAST IEP',text,'wa')}
 function auto(name,trigger,rules,action,notify){st.auto.unshift({name,trigger,rules,action,notify,time:nowT()});st.log.unshift({who:'Automation',what:name,time:nowT()});toast(`Automation ran: ${name}`,'auto')}
 function logA(what,who){st.log.unshift({who:who||(me()?me().name:'System'),what,time:nowT()})}
@@ -104,7 +104,7 @@ return `<div class="shell"><aside class="side" id="side"><div class="brand"><img
 <div class="pw"><img src="assets/smarvex.png" alt="SmarvexAI logo"><span>Powered by <b style="color:#fff">SmarvexAI</b></span></div></aside>
 <div class="main">${st.closed?`<div class="closed-banner">${ic('alert')} School closed today — all lessons have moved online. Join links are in Online classes.</div>`:''}
 <header class="top"><button class="ib menu-btn" data-a="menu" aria-label="Menu">${ic('menu')}</button><div class="ttl">${ic(item.ic)}<span>${esc(t(item.l))}</span></div>
-${u.role==='parent'?kidSwitch():''}
+${typeof principalBar==='function'?principalBar():''}${u.role==='parent'?kidSwitch():''}
 <button class="ib" data-a="lang" title="English / العربية" aria-label="Language">${ic('globe')}</button>
 <button class="ib" data-a="autofeed" title="${t('Automation feed')}" aria-label="Automation feed">${ic('layers')}${st.auto.length?`<span class="dot">${st.auto.length}</span>`:''}</button>
 <button class="ib" data-a="bell" title="${t('Notifications')}" aria-label="Notifications">${ic('bell')}${nn?`<span class="dot">${nn}</span>`:''}</button>
@@ -127,7 +127,7 @@ return st.auto.length?st.auto.map(a=>`<div class="card" style="padding:12px 14px
 <div class="auto-step"><b>Trigger</b><span>${esc(a.trigger)}</span></div><div class="auto-step"><b>Rules</b><span>${esc(a.rules)}</span></div><div class="auto-step"><b>Action</b><span>${esc(a.action)}</span></div><div class="auto-step"><b>Notify</b><span>${esc(a.notify)}</span></div><div class="auto-step"><b>Log</b><span>Recorded in the activity log at ${a.time}</span></div></div>`).join(''):'<div class="empty">No automations have run yet in this session. They run on their own when something happens — for example a gate scan, a clinic visit or an approval.</div>'}
 
 /* ===== demo switcher ===== */
-const DEMO_GROUPS=[['Families',['applicant','parent','omar','laila']],['Staff',['head','teacher','admissions','affairs','clinic','gate','finance']]];
+const DEMO_GROUPS=[['Families',['applicant','parent','omar','laila']],['Leadership',['head','british','gehan']],['Staff',['teacher','clinic','gate','finance']]];
 ACT.demo=()=>modal('Demo accounts',`<p class="mut sm" style="margin-top:0">Jump straight into any portal. Everything you do is shared across portals, so you can act as one user and see the result as another.</p>
 <button class="acc" data-a="demoSite">${ic('globe','lg')}<div><b>Public website</b><div class="sm mut">iep.aast.edu — the school's website</div></div></button>
 ${DEMO_GROUPS.map(([g,ks])=>`<h3 style="margin:18px 0 8px;font-size:16px">${g}</h3>${ks.map(k=>{const u=USERS[k];return `<button class="acc" data-a="demoAs" data-u="${k}">${av(u.name)}<div class="grow"><b>${esc(u.name)}</b><div class="sm mut">${esc(u.roleLabel)} · ${esc(u.portal)}</div></div>${ic('chev')}</button>`}).join('')}`).join('')}`,
@@ -135,7 +135,7 @@ ${DEMO_GROUPS.map(([g,ks])=>`<h3 style="margin:18px 0 8px;font-size:16px">${g}</
 ACT.demoSite=()=>{closeM();go('site')};
 ACT.demoAs=el=>{closeM();signIn(el.dataset.u)};
 ACT.resetDemo=()=>{const l=st.lang;load();st.lang=l;closeM();toast('Demo data reset');go('site')};
-function signIn(k){st.user=k;const u=USERS[k];if(u.role==='parent')st.kid=u.kids[0];logA('Signed in','');st.log[0].who=u.name;go('app-'+NAV[u.role].find(n=>n.id).id)}
+function signIn(k){st.asPrincipal=false;st.user=k;const u=USERS[k];if(u.role==='parent')st.kid=u.kids[0];logA('Signed in','');st.log[0].who=u.name;go('app-'+NAV[u.role].find(n=>n.id).id)}
 
 /* ===== global events ===== */
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const f=ACT[el.dataset.a];if(f){f(el,e)}});

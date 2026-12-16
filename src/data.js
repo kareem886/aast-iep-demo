@@ -171,7 +171,7 @@ const online=[{id:'OC1',cls:'9A',sub:'Mathematics',tid:'T1',date:TODAY,time:'15:
 const officeHours=[{kid:'S1',tid:'T1',date:'2026-12-08',time:'14:20',mins:30,topic:'Algebra catch-up'}];
 const revision={S1:[]};
 const affairsReq=[{id:'PH1',name:'Parent of Ali Mostafa',old:'+20 112 004 5521',nw:'+20 109 774 2210',status:'pending',checked:false}];
-const roles=[['Head of School',1,'All data, approvals, reports'],['Teacher',58,'Own classes: attendance, posting, grades'],['Admissions',3,'Applications, shortlist, graduate files'],['Student Affairs',4,'Student files, contracts, early leave'],['Clinic',2,'Clinic log, allergy view'],['Gate & transport',6,'Gate, pickup passes, buses'],['Finance & admin',4,'Fees, uniform, timetable, settings'],['Parent',1520,'Own children only'],['Student',900,'Own data only']];
+const roles=[['Principal',1,'Everything in the school, every panel, lifetime tracking'],['Head of British Programme',1,'Curriculum, lesson plans, assessments, predicted grades, exam entries, staff development'],['Head of Admissions & Student Affairs',1,'Admissions, enrolment, student files, behaviour, attendance follow-up, family relations'],['Teacher',58,'Own classes: attendance, posting, grades'],['Admissions',3,'Applications, shortlist, graduate files'],['Student Affairs',4,'Student files, contracts, early leave'],['Clinic',2,'Clinic log, allergy view'],['Gate & transport',6,'Gate, pickup passes, buses'],['Finance & admin',4,'Fees, uniform, timetable, settings'],['Parent',1520,'Own children only'],['Student',900,'Own data only']];
 return {S,fam,TT,att,phone,A,posts,PP,quizzes,QB,exams,slots,reqMeet,threads,fees,finance,trips,events,clubs,housePts,tickets,lost,election,capgown,uniCat,uniOrders,uniCart:[],buses,gate,clinic,early,pickup,passes,apps,appForm,grad,absences,discipline,newsQ,behaviour,certs,contracts,slips,surveys,nursery,alumni,tutoring,library,online,officeHours,revision,affairsReq,roles,quizRes:{},bot:[{f:'bot',x:'Hello Mr. Ahmed 👋 I\'m SchoolBot. Ask me about Omar, Laila or Yassin — attendance, homework, grades, events, clinic visits or uniform orders.'}],missing:[{sid:'S10',cls:'8A',slot:3,time:'10:06',seen:false}],standbyList:['T3','T8'],ttGen:false,year:{name:'2026/2027',term:'Term 1',start:'2026-09-13',end:'2026-12-31'}}}
 
 /* data access */
@@ -194,7 +194,9 @@ applicant:{key:'applicant',name:'Sara Fouad',role:'applicant',roleLabel:'Applica
 parent:{key:'parent',name:'Ahmed Hassan',role:'parent',roleLabel:'Parent · 3 children',portal:'Parent portal',login:'parent',fam:'P1',kids:['S1','S2','K1'],phone:'+20 100 555 0142'},
 omar:{key:'omar',name:'Omar Ahmed Hassan',role:'student',roleLabel:'Student · Grade 9A',portal:'Student portal',login:'student',sid:'S1'},
 laila:{key:'laila',name:'Laila Ahmed Hassan',role:'student',roleLabel:'Student · Grade 12A (senior)',portal:'Student portal',login:'student',sid:'S2'},
-head:{key:'head',name:'Ms. Enas',role:'head',roleLabel:'Head of School',portal:'Staff portal',login:'staff'},
+head:{key:'head',name:'Dr. Magda Samaqya',role:'head',roleLabel:'Principal · full access',portal:'Staff portal',login:'staff',email:'magda'},
+british:{key:'british',name:'Mrs. Ingy',role:'british',roleLabel:'Head of the British Programme',portal:'Staff portal',login:'staff',email:'ingy'},
+gehan:{key:'gehan',name:'Mrs. Gehan',role:'gehan',roleLabel:'Head of Admissions & Student Affairs',portal:'Staff portal',login:'staff',email:'gehan'},
 teacher:{key:'teacher',name:'Mr. Tarek Nabil',role:'teacher',roleLabel:'Mathematics teacher',portal:'Staff portal',login:'staff',tid:'T1'},
 admissions:{key:'admissions',name:'Ms. Dina Raafat',role:'admissions',roleLabel:'Admissions officer',portal:'Staff portal',login:'staff'},
 affairs:{key:'affairs',name:'Mr. Sherif Galal',role:'affairs',roleLabel:'Student Affairs',portal:'Staff portal',login:'staff'},

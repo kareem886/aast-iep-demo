@@ -2,7 +2,7 @@
 const LOGIN={
 student:{t:'Student sign-in',sub:'Use your school ID. We send a one-time code to your WhatsApp — no password to remember.',idl:'School ID or phone number',accs:['omar','laila'],id:u=>stu(USERS[u].sid).sid},
 parent:{t:'Parent sign-in',sub:'Sign in with the phone number registered with the school. One account shows all your children.',idl:'Registered phone number',accs:['parent'],id:u=>USERS[u].phone},
-staff:{t:'Staff sign-in',sub:'Work email and password, confirmed with a WhatsApp code. Your role decides what you can see.',idl:'Work email',accs:['head','teacher','admissions','affairs','clinic','gate','finance'],id:u=>USERS[u].name.replace(/^(Mr\.|Ms\.|Nurse)\s+/,'').split(' ')[0].toLowerCase()+'@iep.aast.edu'},
+staff:{t:'Staff sign-in',sub:'Work email and password, confirmed with a WhatsApp code. Your role decides what you can see.',idl:'Work email',accs:['head','british','gehan','teacher','clinic','gate','finance'],id:u=>(USERS[u].email||USERS[u].name.replace(/^(Mr\.|Ms\.|Mrs\.|Dr\.|Nurse)\s+/,'').split(' ')[0].toLowerCase())+'@iep.aast.edu'},
 applicant:{t:'Applicant portal',sub:'Apply for a place, upload documents, book your tour, exam and interview, and follow every step.',idl:'Mobile number',accs:['applicant'],id:u=>USERS[u].phone}};
 const skyline=()=>`<svg class="sky" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5a92" stop-opacity=".0"/><stop offset="1" stop-color="#2a5a92" stop-opacity=".55"/></linearGradient></defs>

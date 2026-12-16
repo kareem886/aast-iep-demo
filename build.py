@@ -5,7 +5,7 @@ os.makedirs(os.path.join(D, 'assets'), exist_ok=True)
 for f in ['aast.jpg', 'smarvex.png']:
     pass
 css = open(os.path.join(S, 'style.css')).read() + '\n' + open(os.path.join(S, 'site.css')).read()
-order = ['core.js', 'data.js', 'auth.js', 'site.js', 'p_applicant.js', 'p_parent.js', 'p_student.js', 'p_teacher.js', 'p_head.js', 'p_offices.js']
+order = ['core.js', 'data.js', 'auth.js', 'site.js', 'p_applicant.js', 'p_parent.js', 'p_student.js', 'p_teacher.js', 'p_head.js', 'p_offices.js', 'p_british.js', 'p_teacher_uk.js', 'p_principal.js', 'p_gehan.js']
 js = '\n'.join(open(os.path.join(S, f)).read() for f in order if os.path.exists(os.path.join(S, f)))
 html = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
