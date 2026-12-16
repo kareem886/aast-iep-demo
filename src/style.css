@@ -287,3 +287,4 @@ td .seg{flex-wrap:nowrap}
 .pdoc .ptbl thead th{background:#d4d4d4!important;color:#111!important}
 .pdoc.adm1 .ptbl tbody th{background:#e4e4e4!important}
 .pdoc .opt,.pdoc .pgen{color:#666}.pdoc .esig{color:#1f3a7a}
+.tabs button{flex:0 0 auto}.tabs{scrollbar-width:none}
