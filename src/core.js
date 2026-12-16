@@ -104,12 +104,12 @@ return `<div class="shell"><aside class="side" id="side"><div class="brand"><img
 <div class="pw"><img src="assets/smarvex.png" alt="SmarvexAI logo"><span>Powered by <b style="color:#fff">SmarvexAI</b></span></div></aside>
 <div class="main">${st.closed?`<div class="closed-banner">${ic('alert')} School closed today — all lessons have moved online. Join links are in Online classes.</div>`:''}
 <header class="top"><button class="ib menu-btn" data-a="menu" aria-label="Menu">${ic('menu')}</button><div class="ttl">${ic(item.ic)}<span>${esc(t(item.l))}</span></div>
-${typeof principalBar==='function'?principalBar():''}${u.role==='parent'?kidSwitch():''}
+${u.role==='parent'?kidSwitch():''}
 <button class="ib" data-a="lang" title="English / العربية" aria-label="Language">${ic('globe')}</button>
 <button class="ib" data-a="autofeed" title="${t('Automation feed')}" aria-label="Automation feed">${ic('layers')}${st.auto.length?`<span class="dot">${st.auto.length}</span>`:''}</button>
 <button class="ib" data-a="bell" title="${t('Notifications')}" aria-label="Notifications">${ic('bell')}${nn?`<span class="dot">${nn}</span>`:''}</button>
 <button class="ib" data-a="logout" title="${t('Sign out')}" aria-label="Sign out">${ic('out')}</button></header>
-<main class="content">${body}</main></div></div>`}
+<main class="content">${typeof principalBar==='function'?principalBar():''}${body}</main></div></div>`}
 function kidSwitch(){const u=me();return `<div class="kid">${u.kids.map(k=>{const s=stu(k);return `<button class="${st.kid===k?'on':''}" data-a="kid" data-k="${k}">${av(s.name)}<span>${esc(s.first)} · ${esc(s.cls)}</span></button>`}).join('')}</div>`}
 ACT.navgo=(el,e)=>{e.preventDefault();$('#side')?.classList.remove('open');go(el.getAttribute('href').slice(1))};
 ACT.menu=()=>$('#side').classList.toggle('open');
