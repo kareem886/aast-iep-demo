@@ -264,6 +264,27 @@ td .seg{flex-wrap:nowrap}
 .grid.g21{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
 @media(max-width:980px){.grid.g21{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.content .btn{white-space:normal;height:auto;min-height:34px;text-align:left}}
+.pwrap{display:flex;flex-direction:column;align-items:center;gap:18px}
+.pdoc{background:#fff;color:#111;width:100%;max-width:760px;border:1.5px solid #222;padding:34px 40px 22px;font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.pdoc>div{margin-bottom:6px}
+.a1top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ptbl{width:100%;border-collapse:collapse;margin:14px 0;color:#111}
+.ptbl th,.ptbl td{border:1px solid #333;padding:9px 10px;text-align:center;vertical-align:middle}
+.ptbl thead th{background:#d4d4d4;font-weight:700}
+.adm1 .ptbl tbody th{background:#e4e4e4;text-align:left;width:34%;font-weight:700}
+.ptbl.dbl{border:3px double #333}.ptbl.dbl th,.ptbl.dbl td{border:2px solid #333}
+.opt{font-weight:400;font-size:11px;font-style:italic;color:#555;display:block}
+.a1foot{display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap;margin-top:18px}
+.a1tot{display:flex;align-items:center;gap:12px}
+.frac{display:flex;flex-direction:column;border:1px solid #333;min-width:70px;text-align:center}.frac span{padding:4px 8px;min-height:30px}.frac span+span{border-top:1px solid #333}
+.pbox{border:1px solid #333;min-width:110px;padding:12px 10px;text-align:center;font-weight:700}
+.sig{margin-left:auto;display:flex;align-items:center;gap:10px}.esig{font-family:'Brush Script MT','Segoe Script',cursive;font-size:26px;color:#1f3a7a}
+.pctr{text-align:center}.pctr .big{font-size:17px}
+.a3h{text-align:center;font-size:30px;text-decoration:underline;margin:4px 0 10px;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+.adm3 .ptbl td,.adm3 .ptbl th{font-size:17px;font-weight:700}
+.pgen{font-size:11px;color:#777;margin-top:14px;text-align:center}
+@media(max-width:640px){.pdoc{padding:18px 14px;font-size:13px}.ptbl th,.ptbl td{padding:6px 5px}.sig{margin-left:0}}
+@media print{body.printing *{visibility:hidden!important}body.printing .pwrap,body.printing .pwrap *{visibility:visible!important}body.printing .pwrap{position:absolute;left:0;top:0;width:100%}body.printing .pdoc{box-shadow:none;page-break-after:always;max-width:none}}
 
 /* ===== public website ===== */
 .site{background:var(--card)}
@@ -1754,6 +1775,62 @@ ACT.tripChase=el=>{auto('Trip consent reminder','Mrs. Gehan pressed "Remind"','P
 FORM.bcNew=(f,d)=>{st.bcast.unshift({to:d.to,title:d.t,date:TODAY,read:0,total:d.to==='All parents'?812:120});push('parent',d.t,d.m,'mega');logA(`Message to ${d.to}: ${d.t}`);toast('Sent');rerender()};
 ACT.lfRet=el=>{st.lost.find(l=>l.id===el.dataset.i).status='Returned';rerender()};
 FORM.lfNew=(f,d)=>{st.lost.unshift({id:'LF'+Date.now(),item:d.i,where:d.w,date:TODAY,status:d.s?'Owner notified':'Unclaimed',sid:d.s||null});if(d.s)parentNotify(d.s,'Lost & found',`We found ${d.i} belonging to ${stu(d.s).first}. It is at Student Affairs.`);toast(d.s?'Logged — family told':'Logged');rerender()};
+
+/* ===== Adm_1 / Adm_2 / Adm_3 — generated automatically from the admission inputs ===== */
+const AR_GRADE={7:'الصف السابع',8:'الصف الثامن',9:'الصف التاسع',10:'الصف العاشر',11:'الصف الحادي عشر',12:'الصف الثاني عشر'};
+const NM_B=[['Youssef','يوسف'],['Omar','عمر'],['Adam','آدم'],['Ali','علي'],['Karim','كريم'],['Hamza','حمزة'],['Seif','سيف'],['Ziad','زياد'],['Malek','مالك'],['Yassin','ياسين'],['Mostafa','مصطفى'],['Tamim','تميم']];
+const NM_G=[['Farida','فريدة'],['Malak','ملك'],['Laila','ليلى'],['Jana','جنى'],['Hana','هنا'],['Salma','سلمى'],['Nour','نور'],['Mariam','مريم'],['Habiba','حبيبة'],['Lina','لينا'],['Talia','تاليا'],['Judy','جودي']];
+const NM_F=[['Ahmed','أحمد'],['Mohamed','محمد'],['Khaled','خالد'],['Tarek','طارق'],['Hesham','هشام'],['Amr','عمرو'],['Sherif','شريف'],['Wael','وائل'],['Hossam','حسام'],['Ayman','أيمن'],['Ehab','إيهاب'],['Nabil','نبيل'],['Samir','سمير'],['Adel','عادل']];
+const NM_L=[['Abdelaziz','عبد العزيز'],['Elsayed','السيد'],['Fahmy','فهمي'],['Mansour','منصور'],['Ismail','إسماعيل'],['Ayoub','أيوب'],['Elkady','القاضي'],['Shawky','شوقي'],['Abdelmoneim','عبد المنعم'],['Hassan','حسن'],['Salem','سالم'],['Ragab','رجب']];
+const PREV_SCH=['Manor House School','El Nasr Girls College','Victoria College','Alexandria Language School','Pyramids Language School','Al Hoda International','Sidi Gaber Language School','Notre Dame de Sion','Mohamed Ali Language School','Elite International School'];
+const ADM_SUBJ=['English','Math','Science'];
+function seedCands(){if(st.cands)return;const r=_R(20262027);st.cands=[];let reg=6031;st.admMax={English:50,Math:50,Science:50,opt:50};
+[[7,40],[8,14],[9,12],[10,10],[11,8],[12,6]].forEach(([g,n])=>{for(let i=0;i<n;i++){const girl=r()<.5;const p=(girl?NM_G:NM_B)[Math.floor(r()*12)],f=NM_F[Math.floor(r()*NM_F.length)],gf=NM_F[Math.floor(r()*NM_F.length)],l=NM_L[Math.floor(r()*NM_L.length)];
+const sat=r()<.95;const m=x=>Math.max(8,Math.min(50,Math.round(x)));const base=20+r()*24;
+st.cands.push({id:'C'+g+'-'+i,g,cno:1500+(g-7)*1000+i,reg:reg+=1+Math.floor(r()*4),en:`${p[0]} ${f[0]} ${gf[0]} ${l[0]}`,ar:`${p[1]} ${f[1]} ${gf[1]} ${l[1]}`,gender:girl?'F':'M',school:PREV_SCH[Math.floor(r()*PREV_SCH.length)],prev:r()<.1?null:+(64+r()*35.5).toFixed(r()<.5?1:0),gfFlag:r()<.12?'F':r()<.06?'N/F':'',paid:r()<.92,
+guard:r()<.1?{holder:r()<.8?'Mother':'Grandmother',ref:'Court ruling '+(1000+Math.floor(r()*8999))+'/2025'}:null,
+marks:sat?{English:m(base+r()*10-5),Math:m(base+r()*12-6),Science:m(base+r()*10-5)}:{},opt:sat&&r()<.6?{s:r()<.5?'French':'ICT',v:m(base+r()*10-5)}:null})}})}
+const cMax=c=>ADM_SUBJ.reduce((a,s)=>a+st.admMax[s],0)+(c.opt?st.admMax.opt:0);
+const cTot=c=>ADM_SUBJ.every(s=>c.marks[s]!=null)?ADM_SUBJ.reduce((a,s)=>a+c.marks[s],0)+(c.opt&&c.opt.v!=null?c.opt.v:0):null;
+const cPct=c=>{const t=cTot(c);return t==null?null:+(t/cMax(c)*100).toFixed(1)};
+const sPct=(v,mx)=>v==null?'':Math.round(v/mx*1000)/10+'%';
+const gCands=g=>st.cands.filter(c=>c.g===g).sort((a,b)=>a.cno-b.cno);
+
+function adm1(c){const t=cTot(c),p=cPct(c);const row=(n,lbl,v,mx)=>`<tr><th>${n}-${lbl}</th><td>${v==null?'':v+' / '+mx}</td><td>${sPct(v,mx)}</td></tr>`;
+return `<div class="pdoc adm1"><div class="a1top"><div><b>Name:</b> ${esc(c.en)}</div><div><b>Candidate no.:</b> ${c.cno}</div></div><div><b>School:</b> ${esc(c.school)}</div><div><b>Grade:</b> ${c.g}</div>
+<table class="ptbl"><thead><tr><th>Subject</th><th>Mark</th><th>%</th></tr></thead><tbody>${row(1,'English',c.marks.English,st.admMax.English)}${row(2,'Math',c.marks.Math,st.admMax.Math)}${row(3,'Science',c.marks.Science,st.admMax.Science)}<tr><th>4-French/ICT <span class="opt">optional</span></th><td>${c.opt?`${c.opt.s}: ${c.opt.v} / ${st.admMax.opt}`:'—'}</td><td>${c.opt?sPct(c.opt.v,st.admMax.opt):''}</td></tr></tbody></table>
+<div class="a1foot"><div class="a1tot"><b>Total:</b><div class="frac"><span>${t==null?'':t}</span><span>${t==null?'':cMax(c)}</span></div></div><div class="a1tot"><b>Percentage:</b><div class="pbox">${p==null?'Absent':p+' %'}</div></div><div class="sig"><b>Signature:</b><span class="esig">Gehan</span></div></div>
+<div class="pgen">Generated automatically from the admission record · ${fdl(TODAY)}</div></div>`}
+function adm2(g){const L=gCands(g);return `<div class="pdoc adm2"><div class="pctr"><b class="big">Arab Academy for Science and Technology and Maritime Transport</b><br><b class="big">British Programme - Entrance Exam Grade ${g}</b><div style="margin-top:10px"><b>Combined List of All Candidates (2026-2027)</b><br><b>Total Candidates: ${L.length}</b></div></div>
+<div class="tw"><table class="ptbl dbl"><thead><tr><th>No.</th><th>Candidate #</th><th>Candidate Name</th><th>Gender</th><th>Percentage (%)<div class="xs">previous school</div></th><th>G/F</th><th>Payment</th></tr></thead><tbody>${L.map((c,i)=>`<tr><td>${i+1}</td><td>${c.cno}</td><td style="text-align:left">${esc(c.en.toUpperCase())}</td><td>${c.gender}</td><td>${c.prev==null?'-':c.prev+'%'}</td><td>${c.gfFlag}</td><td>${c.paid?'Paid':'<span style="color:#a33">Not paid</span>'}</td></tr>`).join('')}</tbody></table></div><div class="pgen">Generated automatically from the admission record · ${fdl(TODAY)}</div></div>`}
+function adm3(g){const L=gCands(g).filter(c=>c.guard);return `<div class="pdoc adm3" dir="rtl" lang="ar"><h2 class="a3h">الولاية التعليمية</h2><div class="pctr"><b class="big">${AR_GRADE[g]}</b></div>
+<table class="ptbl"><thead><tr><th style="width:80px">المسلسل</th><th style="width:130px">رقم التسجيل</th><th>الإسم</th></tr></thead><tbody>${L.map((c,i)=>`<tr><td>-${i+1}</td><td>${c.reg}</td><td style="text-align:right">${esc(c.ar)}</td></tr>`).join('')||'<tr><td colspan="3">لا يوجد</td></tr>'}</tbody></table>
+<div class="pgen" dir="ltr">Generated automatically from the admission record · ${fdl(TODAY)}</div></div>`}
+
+const admFormsPage=function(){seedCands();const tb=tabv('afT','in');const g=+(ui('afG')||7);const L=gCands(g);
+const gsel=`<select class="inp" data-ch="afG" style="width:auto">${[7,8,9,10,11,12].map(x=>`<option value="${x}" ${x===g?'selected':''}>Grade ${x}</option>`).join('')}</select>`;
+let body='';
+if(tb==='in'){const done=L.filter(c=>cTot(c)!=null).length;
+body=`<div class="kpis">${kpi(L.length,'Candidates')}${kpi(done,'Marks entered')}${kpi(L.filter(c=>c.paid).length,'Exam fee paid')}${kpi(L.filter(c=>c.guard).length,'Educational guardianship cases')}</div>
+<div class="note" style="margin-bottom:12px">${ic('layers')}<span>Name, school, gender, previous-school percentage, G/F, payment and guardianship come from the application. Type the exam marks here — Adm_1, Adm_2 and Adm_3 update straight away.</span></div>
+<div class="card" style="margin-bottom:12px"><div class="row" style="flex-wrap:wrap;gap:12px"><b class="sm">Marks out of:</b>${['English','Math','Science'].map(s=>`<label class="sm row" style="gap:6px">${s} <input class="inp" type="number" min="1" style="width:70px" value="${st.admMax[s]}" data-ch="afMax" data-k="${s}"></label>`).join('')}<label class="sm row" style="gap:6px">French/ICT <input class="inp" type="number" min="1" style="width:70px" value="${st.admMax.opt}" data-ch="afMax" data-k="opt"></label></div></div>
+<div class="tw"><table class="t"><thead><tr><th>Cand. #</th><th>Name</th><th>English</th><th>Math</th><th>Science</th><th>French / ICT (optional)</th><th>Total</th><th>%</th></tr></thead><tbody>${L.map(c=>`<tr><td>${c.cno}</td><td class="nw"><b>${esc(c.en)}</b><div class="xs mut" dir="rtl" style="text-align:left">${esc(c.ar)}</div></td>${ADM_SUBJ.map(s=>`<td><input class="inp" type="number" min="0" max="${st.admMax[s]}" style="width:66px" value="${c.marks[s]??''}" data-ch="afMark" data-c="${c.id}" data-k="${s}"></td>`).join('')}<td class="nw"><select class="inp" style="width:auto" data-ch="afOptS" data-c="${c.id}"><option value="">—</option>${['French','ICT'].map(s=>`<option ${c.opt&&c.opt.s===s?'selected':''}>${s}</option>`).join('')}</select> <input class="inp" type="number" min="0" style="width:66px" value="${c.opt?c.opt.v??'':''}" ${c.opt?'':'disabled'} data-ch="afMark" data-c="${c.id}" data-k="opt"></td><td id="tot-${c.id}">${cTot(c)==null?'—':cTot(c)+' / '+cMax(c)}</td><td id="pct-${c.id}">${cPct(c)==null?tag('Absent','warn'):tag(cPct(c)+'%',cPct(c)>=70?'ok':cPct(c)>=50?'warn':'bad')}</td></tr>`).join('')}</tbody></table></div>
+<form class="card" data-f="afAdd" style="margin-top:14px"><h3>Add a candidate</h3><p class="sm mut" style="margin-top:-4px">Normally created automatically when an application is submitted and the exam fee is paid.</p><div class="col2">${fld('Name in English',inp('en','','required'))}${fld('الاسم بالعربية',inp('ar','','required dir="rtl"'))}</div><div class="col3">${fld('Gender',sel('gender',['F','M'],'F'))}${fld('Previous school',inp('school','','required'))}${fld('Previous-school %',inp('prev','','type="number" step="0.1" min="0" max="100"'))}</div><div class="col3">${fld('G/F',sel('gf',[['','—'],['F','F'],['N/F','N/F'],['G','G']],''))}${fld('Exam fee',sel('paid',[['1','Paid'],['0','Not paid']],'1'))}${fld('Educational guardianship (الولاية التعليمية)',sel('guard',[['','Both parents (normal)'],['Mother','Held by the mother'],['Grandmother','Held by the grandmother'],['Other','Held by another guardian']],''))}</div><button class="btn pri">${ic('plus')} Add — candidate number and registration number are given automatically</button></form>`}
+if(tb==='a1'){const all=ui('afAll');const c=L.find(x=>x.id===ui('afC'))||L[0];
+body=`<div class="row" style="margin-bottom:12px;flex-wrap:wrap">${all?'':`<select class="inp" data-ch="afC" style="width:auto">${L.map(x=>`<option value="${x.id}" ${x===c?'selected':''}>${x.cno} · ${esc(x.en)}</option>`).join('')}</select>`}<button class="btn" data-a="afAll">${all?'Show one slip':`Show all ${L.length} slips`}</button><button class="btn pri" data-a="admPrint">${ic('down')} Print / save as PDF</button></div><div class="pwrap">${all?L.map(adm1).join(''):c?adm1(c):'<div class="empty">No candidates.</div>'}</div>`}
+if(tb==='a2')body=`<div class="row" style="margin-bottom:12px"><button class="btn pri" data-a="admPrint">${ic('down')} Print / save as PDF</button></div><div class="pwrap">${adm2(g)}</div>`;
+if(tb==='a3')body=`<div class="row" style="margin-bottom:12px"><button class="btn pri" data-a="admPrint">${ic('down')} Print / save as PDF</button></div><div class="pwrap">${adm3(g)}</div>`;
+return ph('Admission forms',`Grade ${g} · Adm_1, Adm_2 and Adm_3 are produced automatically from the admission inputs — nothing is typed twice`,gsel)+tabs('afT',[['in','Inputs: candidates & exam marks'],['a1','Adm_1 · Result slips'],['a2','Adm_2 · Combined list'],['a3','Adm_3 · الولاية التعليمية']])+body};
+PAGES.admissions['ad-forms']=admFormsPage;PAGES.gehan['ad-forms']=admFormsPage;
+NAV.admissions.forEach(n=>{if(n.id==='ad-forms')n.l='Adm_1 · Adm_2 · Adm_3'});
+CHG.afG=el=>{ui('afG',el.value);ui('afC',null);rerender()};CHG.afC=el=>{ui('afC',el.value);rerender()};ACT.afAll=()=>{ui('afAll',!ui('afAll'));rerender()};
+const afRow=c=>{const t=document.getElementById('tot-'+c.id),p=document.getElementById('pct-'+c.id);if(t)t.textContent=cTot(c)==null?'—':cTot(c)+' / '+cMax(c);if(p)p.innerHTML=cPct(c)==null?tag('Absent','warn'):tag(cPct(c)+'%',cPct(c)>=70?'ok':cPct(c)>=50?'warn':'bad')};
+CHG.afMark=el=>{const c=st.cands.find(x=>x.id===el.dataset.c);const v=el.value===''?null:Math.max(0,+el.value);if(el.dataset.k==='opt'){if(c.opt)c.opt.v=v}else c.marks[el.dataset.k]=v;afRow(c);logA(`Entered ${el.dataset.k==='opt'?c.opt.s:el.dataset.k} mark for candidate ${c.cno}`)};
+CHG.afOptS=el=>{const c=st.cands.find(x=>x.id===el.dataset.c);c.opt=el.value?{s:el.value,v:c.opt?c.opt.v:null}:null;rerender()};
+CHG.afMax=el=>{st.admMax[el.dataset.k]=Math.max(1,+el.value||1);rerender()};
+FORM.afAdd=(f,d)=>{const g=+(ui('afG')||7);const L=gCands(g);const c={id:'C'+g+'-n'+Date.now(),g,cno:(L.length?L[L.length-1].cno:1500+(g-7)*1000-1)+1,reg:Math.max(...st.cands.map(x=>x.reg))+1,en:d.en,ar:d.ar,gender:d.gender,school:d.school,prev:d.prev===''?null:+d.prev,gfFlag:d.gf,paid:d.paid==='1',guard:d.guard?{holder:d.guard,ref:'Document uploaded'}:null,marks:{},opt:null};st.cands.push(c);
+auto('Candidate registered',`${d.en} added for the Grade ${g} entrance exam`,'Application complete'+(c.paid?'; exam fee paid':'; exam fee not paid yet'),`Candidate no. ${c.cno} and registration no. ${c.reg} issued; added to Adm_2${c.guard?' and to Adm_3 (الولاية التعليمية)':''}; Adm_1 slip ready for marks`,'Family told the candidate number');rerender()};
+ACT.admPrint=()=>{document.body.classList.add('printing');setTimeout(()=>{try{window.print()}catch(e){}document.body.classList.remove('printing')},50)};
 
 load();render();window.__T={signIn,go,NAV,USERS,get st(){return st},ACT};
 }</script></body></html>

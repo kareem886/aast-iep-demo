@@ -259,3 +259,24 @@ td .seg{flex-wrap:nowrap}
 .grid.g21{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
 @media(max-width:980px){.grid.g21{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.content .btn{white-space:normal;height:auto;min-height:34px;text-align:left}}
+.pwrap{display:flex;flex-direction:column;align-items:center;gap:18px}
+.pdoc{background:#fff;color:#111;width:100%;max-width:760px;border:1.5px solid #222;padding:34px 40px 22px;font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.pdoc>div{margin-bottom:6px}
+.a1top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ptbl{width:100%;border-collapse:collapse;margin:14px 0;color:#111}
+.ptbl th,.ptbl td{border:1px solid #333;padding:9px 10px;text-align:center;vertical-align:middle}
+.ptbl thead th{background:#d4d4d4;font-weight:700}
+.adm1 .ptbl tbody th{background:#e4e4e4;text-align:left;width:34%;font-weight:700}
+.ptbl.dbl{border:3px double #333}.ptbl.dbl th,.ptbl.dbl td{border:2px solid #333}
+.opt{font-weight:400;font-size:11px;font-style:italic;color:#555;display:block}
+.a1foot{display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap;margin-top:18px}
+.a1tot{display:flex;align-items:center;gap:12px}
+.frac{display:flex;flex-direction:column;border:1px solid #333;min-width:70px;text-align:center}.frac span{padding:4px 8px;min-height:30px}.frac span+span{border-top:1px solid #333}
+.pbox{border:1px solid #333;min-width:110px;padding:12px 10px;text-align:center;font-weight:700}
+.sig{margin-left:auto;display:flex;align-items:center;gap:10px}.esig{font-family:'Brush Script MT','Segoe Script',cursive;font-size:26px;color:#1f3a7a}
+.pctr{text-align:center}.pctr .big{font-size:17px}
+.a3h{text-align:center;font-size:30px;text-decoration:underline;margin:4px 0 10px;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+.adm3 .ptbl td,.adm3 .ptbl th{font-size:17px;font-weight:700}
+.pgen{font-size:11px;color:#777;margin-top:14px;text-align:center}
+@media(max-width:640px){.pdoc{padding:18px 14px;font-size:13px}.ptbl th,.ptbl td{padding:6px 5px}.sig{margin-left:0}}
+@media print{body.printing *{visibility:hidden!important}body.printing .pwrap,body.printing .pwrap *{visibility:visible!important}body.printing .pwrap{position:absolute;left:0;top:0;width:100%}body.printing .pdoc{box-shadow:none;page-break-after:always;max-width:none}}
