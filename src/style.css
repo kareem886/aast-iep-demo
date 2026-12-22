@@ -288,3 +288,25 @@ td .seg{flex-wrap:nowrap}
 .pdoc.adm1 .ptbl tbody th{background:#e4e4e4!important}
 .pdoc .opt,.pdoc .pgen{color:#666}.pdoc .esig{color:#1f3a7a}
 .tabs button{flex:0 0 auto}.tabs{scrollbar-width:none}
+/* application form · documents step */
+.steps .st.on i{background:var(--gold,#c9a14a);border-color:var(--gold,#c9a14a);color:#fff;box-shadow:0 0 0 5px rgba(201,161,74,.22)}
+.steps .st.on{color:var(--ink)}
+.docs-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:30px 18px;min-height:190px;border:2px dashed var(--line);border-radius:16px;background:var(--card2);color:var(--ink);text-align:center;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.drop:hover,.drop.over{border-color:var(--gold,#c9a14a);background:color-mix(in srgb,var(--gold,#c9a14a) 7%,var(--card2))}
+.drop.over{transform:scale(1.01)}
+.drop-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--gold,#c9a14a) 16%,transparent);color:var(--gold,#c9a14a);margin-bottom:4px}
+.drop-ic svg{width:26px;height:26px}
+.drop-t{font-size:17px}.drop-s{font-size:14px;color:var(--mut)}.drop-s u{color:var(--gold,#c9a14a);text-decoration-thickness:2px;text-underline-offset:3px}
+.samples{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 16px}
+.chipbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.chipbtn:hover{border-color:var(--gold,#c9a14a)}.chipbtn svg{width:14px;height:14px;opacity:.7}
+.doc-empty{display:flex;align-items:center;gap:12px;padding:16px;border-radius:12px;border:1px solid var(--line);color:var(--mut);font-size:14px}
+.doc-empty svg{flex:none;opacity:.6}
+.docneed{padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--card2)}
+.needrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.nr-ic{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none}
+.nr-ic svg{width:13px;height:13px}
+.needrow.ok .nr-ic{background:var(--ok);border-color:var(--ok);color:#fff}
+.needrow.warn .nr-ic{background:var(--warn,#c98a1a);border-color:var(--warn,#c98a1a);color:#fff}
+@media(max-width:900px){.docs-grid{grid-template-columns:minmax(0,1fr)}}
